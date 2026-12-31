@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "The Hunt",
+    "slug": "thehunt-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "thehunt",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.shawncharles.thehunt",
+      "supportsTablet": true,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "com.shawncharles.thehunt",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F2A1D",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      }
+    },
+    "web": { "output": "single", "favicon": "./assets/images/favicon.png" },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        { "backgroundColor": "#0F2A1D", "image": "./assets/images/splash-icon.png", "imageWidth": 160 }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#1F8A4C",
+          "defaultChannel": "events"
+        }
+      ]
+    ],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}

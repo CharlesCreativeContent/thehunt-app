@@ -1,0 +1,5 @@
+project_id = "thehunt-app"
+
+# The function checks the caller itself with is_admin(), which works with every Supabase key type.
+[functions.send-notification]
+verify_jwt = false
