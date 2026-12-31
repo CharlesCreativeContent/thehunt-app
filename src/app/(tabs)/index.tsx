@@ -65,6 +65,7 @@ export default function ChecklistScreen() {
       {CHECKLIST.map((section) => (
         <Card key={section.title}>
           <Heading>{section.title}</Heading>
+          {section.intro && <Body>{section.intro}</Body>}
           {section.items.map((item) => {
             const checked = done?.includes(item.id) ?? false;
             return (
@@ -80,17 +81,23 @@ export default function ChecklistScreen() {
                   size={26}
                   color={checked ? theme.accent : theme.muted}
                 />
-                <Text
-                  style={[
-                    styles.itemText,
-                    { color: checked ? theme.muted : theme.text },
-                    checked && { textDecorationLine: 'line-through' },
-                  ]}>
-                  {item.text}
-                </Text>
+                <View style={styles.itemBody}>
+                  <Text
+                    style={[
+                      styles.itemText,
+                      { color: checked ? theme.muted : theme.text },
+                      checked && { textDecorationLine: 'line-through' },
+                    ]}>
+                    {item.text}
+                  </Text>
+                  {item.note && <Body>{item.note}</Body>}
+                </View>
               </Pressable>
             );
           })}
+          {section.links?.map((link) => (
+            <LinkRow key={link.url} icon="link-outline" label={link.label} url={link.url} />
+          ))}
         </Card>
       ))}
 
@@ -103,5 +110,6 @@ const styles = StyleSheet.create({
   track: { height: 8, borderRadius: 4, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 4 },
   item: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },
-  itemText: { flex: 1, fontSize: 16, lineHeight: 22 },
+  itemBody: { flex: 1 },
+  itemText: { fontSize: 16, lineHeight: 22 },
 });
