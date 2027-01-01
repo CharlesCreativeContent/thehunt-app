@@ -150,7 +150,14 @@ export const CHECKLIST: ChecklistSection[] = [
         text: 'Every project has a readme with a solid picture and is hosted somewhere',
       },
     ],
-    links: [{ label: 'Example: Shawn Charles', url: 'https://github.com/CharlesCreativeContent' }],
+    links: [
+      { label: 'Example: Shawn Charles', url: 'https://github.com/CharlesCreativeContent' },
+      {
+        label: 'Profile generator',
+        url: 'https://rahuldkjain.github.io/gh-profile-readme-generator/',
+      },
+      { label: 'Readme template', url: 'https://github.com/alecortega/portfolio-template' },
+    ],
   },
   {
     title: 'Twitter',
@@ -168,6 +175,7 @@ export const CHECKLIST: ChecklistSection[] = [
       { id: 'twitter-follow', text: 'Follow 50 engineers where you will be applying' },
       { id: 'twitter-tweet', text: 'Send one tweet out' },
     ],
+    links: [{ label: 'Sample: Ibrahim Gurhan', url: 'https://twitter.com/IbrahimCodes' }],
   },
   {
     title: 'Cover letter and cover email',
@@ -180,6 +188,12 @@ export const CHECKLIST: ChecklistSection[] = [
       { id: 'cover-company', text: 'What’s the company?' },
       { id: 'cover-team', text: 'Is there a specific engineering team?' },
       { id: 'cover-qualities', text: 'Some of the qualities that make you a fit for the role' },
+    ],
+    links: [
+      {
+        label: 'Example: Bob Boberson',
+        url: 'https://docs.google.com/document/d/1UERcWv8rIPROZXEZG5ZFBE6_z8Yhl90ZhAla_owahP0/edit?usp=sharing',
+      },
     ],
   },
 ];
