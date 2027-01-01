@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { RefreshControl } from 'react-native';
 
 import { PushCard } from '@/components/push-card';
+import { TipJar } from '@/components/tip-jar';
 import { Body, Button, Card, Heading, LinkRow, Screen } from '@/components/ui';
 import { CONTACT_LINKS } from '@/content/links';
 import { useContact } from '@/lib/contact';
@@ -49,9 +50,13 @@ export default function ContactScreen() {
         </Card>
       )}
 
-      {CONTACT_LINKS.filter(({ key }) => page.links[key]).map(({ key, label, icon }) => (
-        <LinkRow key={key} icon={icon} label={label} url={page.links[key]} />
-      ))}
+      {CONTACT_LINKS.filter(({ key }) => key !== 'sandwich' && page.links[key]).map(
+        ({ key, label, icon }) => (
+          <LinkRow key={key} icon={icon} label={label} url={page.links[key]} />
+        ),
+      )}
+
+      <TipJar url={page.links.sandwich} />
 
       <PushCard />
 

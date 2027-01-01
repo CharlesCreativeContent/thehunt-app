@@ -9,6 +9,7 @@
     "expo": "~58.1.5",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
+    "expo-iap": "~6.9.0",
     "expo-linking": "~58.0.18",
     "expo-notifications": "~58.1.12",
     "expo-router": "~58.1.2",
@@ -41,5 +42,14 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test supabase/functions/send-notification/push.test.ts"
   },
-  "private": true
+  "private": true,
+  "expo": {
+    "autolinking": {
+      "android": {
+        "exclude": [
+          "expo-iap"
+        ]
+      }
+    }
+  }
 }

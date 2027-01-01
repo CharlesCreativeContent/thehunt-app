@@ -44,7 +44,7 @@ export const DEFAULT_CONTACT: ContactPage = {
   eventTitle: 'Join the current live event',
   eventUrl: 'https://shawncharles.com/live',
   links: {
-    discord: '',
+    discord: 'https://shawncharles.com/discord',
     substack: 'https://thehuntlive.substack.com',
     twitch: 'https://twitch.tv/shawnbasquiat',
     twitter: 'https://twitter.com/shawnbasquiat',

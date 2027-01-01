@@ -64,6 +64,19 @@ admin need the setup below. Push also needs a real phone and a development build
 6. Store build: `npx eas-cli@latest build --profile production --platform all`, then
    `npx eas-cli@latest submit`.
 
+### iPhone tips
+
+Apple expects tips to use In-App Purchase, so iPhones show tips instead of the sandwich link. Android
+keeps the link. The tips stay hidden until the App Store offers them:
+
+1. In App Store Connect, accept the Paid Apps agreement and add your bank and tax details.
+2. Add three **consumable** in-app purchases with these exact product IDs. You choose each name and price:
+   - `com.shawncharles.thehunt.tip.small`
+   - `com.shawncharles.thehunt.tip.medium`
+   - `com.shawncharles.thehunt.tip.large`
+3. Test on a real iPhone with a Sandbox Apple account, using a development build or TestFlight.
+4. Submit the three purchases for review together with the app version that first includes them.
+
 The app ID `com.shawncharles.thehunt` can't be changed after the first store release, so change it in
 `app.json` first if you want a different one.
 
