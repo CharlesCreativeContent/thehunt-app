@@ -3,17 +3,100 @@ import type { ComponentProps } from 'react';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
-export type LinkSection = { title: string; links: { label: string; url: string }[] };
+export type LinkSection = {
+  title: string;
+  links?: { label: string; url: string }[];
+  /** Dropdowns inside this one. */
+  sections?: LinkSection[];
+  startsOpen?: boolean;
+};
 
 /** Dropdowns on the Learning tab. */
 export const LEARNING: LinkSection[] = [
   {
     title: 'Start Learning',
-    links: [{ label: 'Start Learning and Get Knowledge', url: 'https://linktr.ee/xlearningx' }],
+    startsOpen: true,
+    links: [
+      {
+        label: 'Learn How to Learn',
+        url: 'https://www.coursera.org/learn/learning-how-to-learn/',
+      },
+      { label: "Don't Ask to Ask, JUST ASK YOUR QUESTIONS", url: 'https://dontasktoask.com/' },
+      {
+        label: 'An Effortless Way to Improve your Memory',
+        url: 'https://www.bbc.com/future/story/20180208-an-effortless-way-to-strengthen-your-memory',
+      },
+      {
+        label: 'Learn Tech Job Titles',
+        url: 'https://skillcrush.com/blog/41-tech-job-titles/',
+      },
+      {
+        label: 'Quiz to find the right job title for YOU!',
+        url: 'https://quiz.techbychoice.org/',
+      },
+      {
+        label: 'Learn Computer Science from Georgia Tech',
+        url: 'https://www.udacity.com/georgia-tech',
+      },
+    ],
   },
   {
-    title: 'Job Hunting Resources',
-    links: [{ label: 'Browse Resources', url: 'https://shawncharles.com/jobs' }],
+    title: 'Career Roadmaps',
+    startsOpen: true,
+    sections: [
+      {
+        title: 'Web Development',
+        links: [{ label: 'Web Development Roadmap', url: 'https://linktr.ee/learningwebdevelopment' }],
+      },
+      {
+        title: 'Design',
+        links: [{ label: 'Design Roadmap', url: 'https://linktr.ee/uiux.design' }],
+      },
+      {
+        title: 'Developer Relations',
+        links: [{ label: 'Developer Relations Roadmap', url: 'https://www.linktr.ee/xdevrelx' }],
+      },
+      {
+        title: 'Cyber Security',
+        links: [{ label: 'Cyber Security Roadmap', url: 'https://linktr.ee/xCyberSecurityx' }],
+      },
+      {
+        title: 'Mobile Development',
+        links: [{ label: 'Mobile Development Roadmap', url: 'https://linktr.ee/xMobilex' }],
+      },
+      {
+        title: 'Systems',
+        links: [{ label: 'Systems Roadmap', url: 'https://linktr.ee/xSystemsx' }],
+      },
+      {
+        title: 'Data',
+        links: [{ label: 'Data Roadmap', url: 'https://linktr.ee/xDatax' }],
+      },
+      {
+        title: 'Social Media and Marketing',
+        links: [{ label: 'Social Media and Marketing Roadmap', url: 'https://linktr.ee/xmarketingx' }],
+      },
+      {
+        title: 'Quality Assurance and SRE',
+        links: [{ label: 'Quality Assurance and SRE Roadmap', url: 'https://linktr.ee/xqax' }],
+      },
+      {
+        title: 'Sales and Customer Success',
+        links: [{ label: 'Sales and Customer Success Roadmap', url: 'https://linktr.ee/xsalesx' }],
+      },
+      {
+        title: 'Product and Project Manager',
+        links: [{ label: 'Product and Project Manager Roadmap', url: 'https://linktr.ee/xManagementx' }],
+      },
+      {
+        title: 'Recruitment',
+        links: [{ label: 'Recruitment Roadmap', url: 'https://linktr.ee/xrecruitmentx' }],
+      },
+      {
+        title: 'Web3',
+        links: [{ label: 'Web3 Roadmap', url: 'https://linktr.ee/xweb3x' }],
+      },
+    ],
   },
 ];
 

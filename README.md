@@ -5,7 +5,7 @@ An iOS and Android app (Expo / React Native) for job hunting and building your c
 | Tab | What it does |
 | --- | --- |
 | Checklist | Job hunt steps with progress saved on the phone |
-| Learning | Dropdowns with learning and job hunting links |
+| Learning | Learning links and career roadmaps, in dropdowns |
 | Network | Step 1, networking, and communities |
 | Career Journey | Steps 2 to 4: interviewing, negotiating and investing |
 | Contact | Live event link, latest announcement, socials and "Buy me a sandwich" |
