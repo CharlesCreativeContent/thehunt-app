@@ -29,7 +29,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'The Hunt',
+          title: '🦁THE HUNT🎤🔥',
           tabBarLabel: 'Checklist',
           tabBarIcon: tabIcon('checkbox-outline'),
         }}
