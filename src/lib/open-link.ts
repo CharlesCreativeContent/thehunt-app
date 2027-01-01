@@ -1,4 +1,4 @@
-import { Linking } from 'react-native';
+import { Alert, Linking } from 'react-native';
 
 export function isWebUrl(value: string) {
   try {
@@ -16,5 +16,6 @@ export async function openLink(url: string) {
     await Linking.openURL(url);
   } catch (error) {
     console.warn('Could not open link', error);
+    Alert.alert('Couldn’t open this link', 'Check your connection and try again.');
   }
 }

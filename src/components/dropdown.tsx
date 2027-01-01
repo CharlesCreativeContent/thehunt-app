@@ -1,8 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeInDown, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
-import { Card, LinkRow } from '@/components/ui';
+import { IconTile, LinkRow, RowGroup } from '@/components/link-row';
+import { Card } from '@/components/ui';
 import type { LinkSection } from '@/content/links';
 import { useTheme } from '@/lib/theme';
 
@@ -14,52 +16,95 @@ export function DropdownList({ sections }: { sections: LinkSection[] }) {
   ));
 }
 
+function countLinks(section: LinkSection): number {
+  return (
+    (section.links?.length ?? 0) +
+    (section.groups ?? []).reduce((sum, group) => sum + group.links.length, 0) +
+    (section.sections ?? []).reduce((sum, child) => sum + countLinks(child), 0)
+  );
+}
+
 function Dropdown({ section, nested = false }: { section: LinkSection; nested?: boolean }) {
   const theme = useTheme();
   const [open, setOpen] = useState(section.startsOpen ?? false);
+  // Dropdowns that start open should not animate when the screen appears.
+  const [tapped, setTapped] = useState(false);
+  const chevron = useAnimatedStyle(() => ({
+    transform: [{ rotate: withTiming(open ? '180deg' : '0deg', { duration: 200 }) }],
+  }));
 
   return (
-    <View style={[styles.dropdown, nested && [styles.nested, { borderColor: theme.border }]]}>
+    <View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={section.title}
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
-        onPress={() => setOpen(!open)}
-        style={({ pressed }) => [styles.header, { opacity: pressed ? 0.7 : 1 }]}>
-        <Text style={[styles.title, nested && styles.nestedTitle, { color: theme.text }]}>
-          {section.title}
-        </Text>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={22} color={theme.accent} />
+        onPress={() => {
+          setTapped(true);
+          setOpen(!open);
+        }}
+        style={({ pressed }) => [styles.header, pressed && { backgroundColor: theme.pressed }]}>
+        <IconTile icon={section.icon} />
+        <View style={styles.headerText}>
+          <Text style={[styles.title, nested && styles.nestedTitle, { color: theme.text }]}>
+            {section.title}
+          </Text>
+          <Text style={[styles.count, { color: theme.muted }]}>{countLinks(section)} links</Text>
+        </View>
+        <Animated.View style={chevron}>
+          <Ionicons name="chevron-down" size={20} color={theme.accent} />
+        </Animated.View>
       </Pressable>
       {open && (
-        <>
-          {section.links?.map((link) => (
-            <LinkRow key={link.url} icon="link-outline" label={link.label} url={link.url} />
-          ))}
+        <Animated.View entering={tapped ? FadeInDown.duration(200) : undefined} style={styles.content}>
+          {section.links && (
+            <RowGroup>
+              {section.links.map((link) => (
+                <LinkRow key={link.url} label={link.label} url={link.url} />
+              ))}
+            </RowGroup>
+          )}
           {section.groups?.map((group) => (
-            <View key={group.heading} style={styles.group}>
-              <Text accessibilityRole="header" style={[styles.groupHeading, { color: theme.muted }]}>
+            <View key={group.heading}>
+              <Text accessibilityRole="header" style={[styles.groupHeading, { color: theme.accent }]}>
                 {group.heading}
               </Text>
-              {group.links.map((link) => (
-                <LinkRow key={link.url} icon="link-outline" label={link.label} url={link.url} />
-              ))}
+              <RowGroup>
+                {group.links.map((link) => (
+                  <LinkRow key={link.url} label={link.label} url={link.url} />
+                ))}
+              </RowGroup>
             </View>
           ))}
-          {section.sections?.map((child) => <Dropdown key={child.title} section={child} nested />)}
-        </>
+          {section.sections && (
+            <RowGroup>
+              {section.sections.map((child) => (
+                <Dropdown key={child.title} section={child} nested />
+              ))}
+            </RowGroup>
+          )}
+        </Animated.View>
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  dropdown: { gap: 12 },
-  nested: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6 },
-  group: { gap: 8 },
-  groupHeading: { fontSize: 14, fontWeight: '700' },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },
-  title: { flex: 1, fontSize: 18, fontWeight: '700' },
-  nestedTitle: { fontSize: 16, fontWeight: '600' },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 60,
+    marginHorizontal: -8,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
+    borderRadius: 14,
+  },
+  headerText: { flex: 1, gap: 2 },
+  title: { fontSize: 18, lineHeight: 23, fontWeight: '700' },
+  nestedTitle: { fontSize: 16, lineHeight: 21, fontWeight: '600' },
+  count: { fontSize: 14, lineHeight: 19 },
+  content: { paddingTop: 4 },
+  groupHeading: { fontSize: 15, fontWeight: '700', paddingTop: 16, paddingBottom: 4 },
 });

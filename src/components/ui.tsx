@@ -1,5 +1,5 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ComponentProps, PropsWithChildren } from 'react';
+import { useScrollToTop } from 'expo-router';
+import { useRef, type PropsWithChildren } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -7,19 +7,21 @@ import {
   Text,
   TextInput,
   View,
+  type ScrollViewInstance,
   type ScrollViewProps,
   type TextInputProps,
 } from 'react-native';
 
-import { openLink } from '@/lib/open-link';
 import { useTheme } from '@/lib/theme';
-
-type IconName = ComponentProps<typeof Ionicons>['name'];
 
 export function Screen({ children, ...props }: ScrollViewProps) {
   const theme = useTheme();
+  const scroll = useRef<ScrollViewInstance>(null);
+  // Tapping the current tab again returns to the top.
+  useScrollToTop(scroll);
   return (
     <ScrollView
+      ref={scroll}
       style={{ flex: 1, backgroundColor: theme.background }}
       contentContainerStyle={styles.screen}
       keyboardShouldPersistTaps="handled"
@@ -85,25 +87,6 @@ export function Button({
   );
 }
 
-export function LinkRow({ icon, label, url }: { icon: IconName; label: string; url: string }) {
-  const theme = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="link"
-      onPress={() => openLink(url)}
-      style={({ pressed }) => [
-        styles.row,
-        { backgroundColor: theme.card, borderColor: theme.border, opacity: pressed ? 0.7 : 1 },
-      ]}>
-      <View style={[styles.rowIcon, { backgroundColor: theme.accentSoft }]}>
-        <Ionicons name={icon} size={20} color={theme.accent} />
-      </View>
-      <Text style={[styles.rowLabel, { color: theme.text }]}>{label}</Text>
-      <Ionicons name="open-outline" size={18} color={theme.muted} />
-    </Pressable>
-  );
-}
-
 export function Field({ label, ...props }: TextInputProps & { label: string }) {
   const theme = useTheme();
   return (
@@ -125,14 +108,18 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
 
 const styles = StyleSheet.create({
   screen: { padding: 16, paddingBottom: 40, gap: 14, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 12 },
-  heading: { fontSize: 19, fontWeight: '700' },
+  card: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 20,
+    borderCurve: 'continuous',
+    padding: 16,
+    gap: 12,
+    boxShadow: '0 2px 10px rgba(12, 32, 20, 0.05)',
+  },
+  heading: { fontSize: 20, lineHeight: 26, fontWeight: '700' },
   body: { fontSize: 15, lineHeight: 22 },
-  button: { minHeight: 48, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12, alignItems: 'center', justifyContent: 'center' },
+  button: { minHeight: 48, borderRadius: 14, borderCurve: 'continuous', paddingHorizontal: 16, paddingVertical: 12, alignItems: 'center', justifyContent: 'center' },
   buttonText: { fontSize: 16, fontWeight: '700', textAlign: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, padding: 12 },
-  rowIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  rowLabel: { flex: 1, fontSize: 16, fontWeight: '600' },
   fieldLabel: { fontSize: 14, fontWeight: '600' },
   input: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 11, fontSize: 16 },
 });

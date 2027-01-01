@@ -16,6 +16,7 @@ export type PageLink = { label: string; url: string };
 
 export type LinkSection = {
   title: string;
+  icon: IconName;
   links?: PageLink[];
   /** Links under headings. */
   groups?: { heading: string; links: PageLink[] }[];
@@ -28,6 +29,7 @@ export type LinkSection = {
 export const LEARNING: LinkSection[] = [
   {
     title: 'Start Learning',
+    icon: 'book',
     startsOpen: true,
     links: [
       {
@@ -55,6 +57,7 @@ export const LEARNING: LinkSection[] = [
   },
   {
     title: 'Career Roadmaps',
+    icon: 'map',
     startsOpen: true,
     sections: CAREER_ROADMAPS,
   },
@@ -62,15 +65,15 @@ export const LEARNING: LinkSection[] = [
 
 /** Dropdowns on the Network tab. */
 export const NETWORKING: LinkSection[] = [
-  { title: 'STEP #1 - Start Networking', links: START_NETWORKING },
-  { title: 'Join Communities', links: COMMUNITIES },
+  { title: 'STEP #1 - Start Networking', icon: 'people', links: START_NETWORKING },
+  { title: 'Join Communities', icon: 'chatbubbles', links: COMMUNITIES },
 ];
 
 /** Dropdowns on the Career Journey tab. Step 1 is on the Network tab. */
 export const CAREER_JOURNEY: LinkSection[] = [
-  { title: 'STEP #2 - Start Interviewing', links: INTERVIEWING },
-  { title: 'STEP #3 - Start Negotiating', links: NEGOTIATING },
-  { title: 'STEP #4 - Start Investing', links: INVESTING },
+  { title: 'STEP #2 - Start Interviewing', icon: 'mic', links: INTERVIEWING },
+  { title: 'STEP #3 - Start Negotiating', icon: 'cash', links: NEGOTIATING },
+  { title: 'STEP #4 - Start Investing', icon: 'rocket', links: INVESTING },
 ];
 
 export type LinkKey =
@@ -84,15 +87,15 @@ export type LinkKey =
   | 'sandwich';
 
 /** Contact page links, in display order. */
-export const CONTACT_LINKS: { key: LinkKey; label: string; icon: IconName }[] = [
-  { key: 'discord', label: 'Discord', icon: 'logo-discord' },
-  { key: 'substack', label: 'Substack', icon: 'mail-outline' },
-  { key: 'twitch', label: 'Twitch', icon: 'logo-twitch' },
-  { key: 'twitter', label: 'Twitter', icon: 'logo-twitter' },
-  { key: 'youtube', label: 'YouTube', icon: 'logo-youtube' },
-  { key: 'tiktok', label: 'TikTok', icon: 'logo-tiktok' },
-  { key: 'instagram', label: 'Instagram', icon: 'logo-instagram' },
-  { key: 'sandwich', label: 'Buy me a sandwich', icon: 'fast-food-outline' },
+export const CONTACT_LINKS: { key: LinkKey; label: string; icon: IconName; color: string }[] = [
+  { key: 'discord', label: 'Discord', icon: 'logo-discord', color: '#5865F2' },
+  { key: 'substack', label: 'Substack', icon: 'mail-outline', color: '#E8590C' },
+  { key: 'twitch', label: 'Twitch', icon: 'logo-twitch', color: '#9146FF' },
+  { key: 'twitter', label: 'Twitter', icon: 'logo-twitter', color: '#1D9BF0' },
+  { key: 'youtube', label: 'YouTube', icon: 'logo-youtube', color: '#FF0000' },
+  { key: 'tiktok', label: 'TikTok', icon: 'logo-tiktok', color: '#111111' },
+  { key: 'instagram', label: 'Instagram', icon: 'logo-instagram', color: '#D62976' },
+  { key: 'sandwich', label: 'Buy me a sandwich', icon: 'fast-food-outline', color: '#B45309' },
 ];
 
 export type ContactPage = {

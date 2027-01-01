@@ -24,6 +24,9 @@ npx expo start
 Without a backend the app still works, using the links in `src/content/links.ts`. Notifications and
 admin need the setup below. Push also needs a real phone and a development build, not Expo Go.
 
+Photos and logos for links are listed in `src/content/link-images.ts`, with the files in `assets/links`.
+To remove someone's photo, delete their line there and the file; their initial shows instead.
+
 ## Set up the backend (Supabase)
 
 1. Create a project at [supabase.com](https://supabase.com).

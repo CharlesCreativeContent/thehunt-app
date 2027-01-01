@@ -6,9 +6,13 @@ import type { ColorValue } from 'react-native';
 import { useNotificationTaps } from '@/lib/push';
 import { useTheme } from '@/lib/theme';
 
-function tabIcon(name: ComponentProps<typeof Ionicons>['name']) {
-  return function TabIcon({ color, size }: { color: ColorValue; size: number }) {
-    return <Ionicons name={name} size={size} color={color as string} />;
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+/** The selected tab uses the filled icon. */
+function tabIcon(name: IconName & `${string}-outline`) {
+  return function TabIcon({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) {
+    const shown = (focused ? name.replace('-outline', '') : name) as IconName;
+    return <Ionicons name={shown} size={size} color={color as string} />;
   };
 }
 
@@ -23,7 +27,10 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: theme.muted,
         tabBarStyle: { backgroundColor: theme.card, borderTopColor: theme.border },
         headerStyle: { backgroundColor: theme.background },
-        headerTitleStyle: { color: theme.text, fontWeight: '800' },
+        headerTitleAlign: 'left',
+        headerTitleStyle: { color: theme.text, fontSize: 28, fontWeight: '800' },
+        // Without this the label is squeezed and letters like "g" are cut off.
+        tabBarLabelStyle: { fontWeight: '600', lineHeight: 13, flexShrink: 0 },
         headerShadowVisible: false,
       }}>
       <Tabs.Screen
