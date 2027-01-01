@@ -23,7 +23,7 @@ export const CHECKLIST: ChecklistSection[] = [
       { id: 'pro-bio', text: 'Bio blurb' },
       { id: 'pro-portfolio', text: 'Portfolio' },
       { id: 'pro-resume', text: 'Resume' },
-      { id: 'pro-github', text: 'GitHub' },
+      { id: 'pro-github', text: 'GitHub (for tech careers)' },
       { id: 'pro-twitter', text: 'Twitter' },
       { id: 'pro-linkedin', text: 'LinkedIn' },
       { id: 'pro-angellist', text: 'AngelList' },
@@ -55,19 +55,19 @@ export const CHECKLIST: ChecklistSection[] = [
       { id: 'portfolio-contact', text: 'Contact information' },
       {
         id: 'portfolio-code',
-        text: 'Good examples of your code',
-        note: 'Class assignments, passion projects and paid work',
+        text: 'Good examples of your work',
+        note: 'Class projects, passion projects and paid work',
       },
       { id: 'portfolio-live', text: 'Your portfolio is live' },
-      { id: 'portfolio-styles', text: 'Stylesheets load correctly' },
-      { id: 'portfolio-ssl', text: 'No SSL security warning' },
+      { id: 'portfolio-styles', text: 'Every page and image loads correctly' },
+      { id: 'portfolio-ssl', text: 'No security warning when the site opens' },
     ],
     links: [{ label: 'Example portfolio', url: 'https://shawncharles.com/' }],
   },
   {
     title: 'Resume',
     intro:
-      'Gear it towards software engineering (web development). For some jobs you may need to tailor it to the position.',
+      'Gear it towards the career you want. For some jobs you may need to tailor it to the position.',
     items: [
       { id: 'resume-summary', text: 'Summary' },
       { id: 'resume-skills', text: 'Skills' },
@@ -126,7 +126,7 @@ export const CHECKLIST: ChecklistSection[] = [
       {
         id: 'linkedin-skills',
         text: 'Skills and endorsements',
-        note: 'Add your tech skills and order them.',
+        note: 'Add the skills your field looks for, with the strongest first.',
       },
       { id: 'linkedin-languages', text: 'Languages' },
       { id: 'linkedin-group', text: 'Join a group for your field' },
@@ -134,8 +134,9 @@ export const CHECKLIST: ChecklistSection[] = [
     links: [{ label: 'Example: Shawn Charles', url: 'https://linkedin.com/in/shawnxcharles' }],
   },
   {
-    title: 'GitHub',
-    intro: 'An opportunity to show tech recruiters and engineering managers your code.',
+    title: 'GitHub (for tech careers)',
+    intro:
+      'If you write code, this is an opportunity to show it to recruiters and hiring managers. Not in tech? Check these off and move on.',
     items: [
       { id: 'github-headshot', text: 'Professional headshot' },
       {
@@ -162,7 +163,7 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     title: 'Twitter',
     intro:
-      'A great way to stay in touch with news, learn from other developers, build your brand presence and, most importantly, grow your network.',
+      'A great way to stay in touch with news, learn from others in your field, build your brand presence and, most importantly, grow your network.',
     items: [
       { id: 'twitter-headshot', text: 'Professional headshot' },
       {
@@ -172,7 +173,7 @@ export const CHECKLIST: ChecklistSection[] = [
       },
       { id: 'twitter-location', text: 'Your location' },
       { id: 'twitter-portfolio', text: 'Link to your portfolio' },
-      { id: 'twitter-follow', text: 'Follow 50 engineers where you will be applying' },
+      { id: 'twitter-follow', text: 'Follow 50 people who work where you will be applying' },
       { id: 'twitter-tweet', text: 'Send one tweet out' },
     ],
     links: [{ label: 'Sample: Ibrahim Gurhan', url: 'https://twitter.com/IbrahimCodes' }],
@@ -180,13 +181,13 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     title: 'Cover letter and cover email',
     intro:
-      'Some companies still request cover letters, and they are a great way to show how interested you are. Focus on your new software engineering skills. Start with an introduction: one short opening paragraph that covers:',
+      'Some companies still request cover letters, and they are a great way to show how interested you are. Focus on the skills that fit the job you want. Start with an introduction: one short opening paragraph that covers:',
     items: [
       { id: 'cover-found', text: 'How did you find the job?' },
       { id: 'cover-know', text: 'Do you know anyone at the company?' },
       { id: 'cover-role', text: 'What’s the role you are applying to?' },
       { id: 'cover-company', text: 'What’s the company?' },
-      { id: 'cover-team', text: 'Is there a specific engineering team?' },
+      { id: 'cover-team', text: 'Is there a specific team?' },
       { id: 'cover-qualities', text: 'Some of the qualities that make you a fit for the role' },
     ],
     links: [
