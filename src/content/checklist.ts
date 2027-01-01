@@ -18,27 +18,6 @@ type ChecklistSection = {
  */
 export const CHECKLIST: ChecklistSection[] = [
   {
-    title: 'Professional checklist',
-    items: [
-      { id: 'pro-bio', text: 'Bio blurb' },
-      { id: 'pro-portfolio', text: 'Portfolio' },
-      { id: 'pro-resume', text: 'Resume' },
-      { id: 'pro-github', text: 'GitHub (for tech careers)' },
-      { id: 'pro-twitter', text: 'Twitter' },
-      { id: 'pro-linkedin', text: 'LinkedIn' },
-      { id: 'pro-angellist', text: 'AngelList' },
-      { id: 'pro-cover-letter', text: 'Cover letter' },
-      { id: 'pro-cover-email', text: 'Cover email' },
-    ],
-  },
-  {
-    title: 'Tools to install',
-    items: [
-      { id: 'tool-grammarly', text: 'Grammarly' },
-      { id: 'tool-buffer', text: 'Buffer' },
-    ],
-  },
-  {
     title: 'Story blurb',
     intro:
       'This is your bio blurb, a short story about you to share with potential employers.',

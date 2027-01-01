@@ -35,10 +35,10 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="resources"
+        name="learning"
         options={{
-          title: 'Resources',
-          tabBarIcon: tabIcon('briefcase-outline'),
+          title: 'Learning',
+          tabBarIcon: tabIcon('school-outline'),
         }}
       />
       <Tabs.Screen
@@ -46,6 +46,15 @@ export default function TabsLayout() {
         options={{
           title: 'Network',
           tabBarIcon: tabIcon('people-outline'),
+        }}
+      />
+      <Tabs.Screen
+        name="career"
+        options={{
+          title: 'Career Journey',
+          // The full name is cut off in one of five tabs.
+          tabBarLabel: 'Career',
+          tabBarIcon: tabIcon('trending-up-outline'),
         }}
       />
       <Tabs.Screen

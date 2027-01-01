@@ -4,10 +4,11 @@ An iOS and Android app (Expo / React Native) for job hunting and building your c
 
 | Tab | What it does |
 | --- | --- |
-| Checklist | Job hunt steps with progress saved on the phone, plus a link to the full checklist |
-| Resources | Opens the resources page |
-| Network | Opens the communities and networking pages |
-| Contact | Live event link, latest announcements, socials and "Buy me a sandwich" |
+| Checklist | Job hunt steps with progress saved on the phone |
+| Learning | Dropdowns with learning and job hunting links |
+| Network | Step 1, networking, and communities |
+| Career Journey | Steps 2 to 4: interviewing, negotiating and investing |
+| Contact | Live event link, latest announcement, socials and "Buy me a sandwich" |
 
 **Admin** (link at the bottom of Contact): sign in to change the live event and links, and to send
 a notification to everyone with alerts on. Tapping a notification always opens Contact.
@@ -30,8 +31,8 @@ admin need the setup below. Push also needs a real phone and a development build
    ```sh
    npx supabase login
    npx supabase link --project-ref YOUR_PROJECT_REF
-   npx supabase db push
-   npx supabase functions deploy send-notification
+   npx supabase db push --remote
+   npx supabase functions deploy send-notification --use-api
    ```
 
 3. In **Authentication**, turn off new sign-ups, then add your admin user with an email and password.
