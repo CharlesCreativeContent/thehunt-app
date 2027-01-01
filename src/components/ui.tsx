@@ -25,6 +25,7 @@ export function Screen({ children, ...props }: ScrollViewProps) {
       style={{ flex: 1, backgroundColor: theme.background }}
       contentContainerStyle={styles.screen}
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
       automaticallyAdjustKeyboardInsets
       {...props}>
       {children}

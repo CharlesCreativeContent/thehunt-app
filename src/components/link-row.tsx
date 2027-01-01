@@ -2,8 +2,9 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Children, type ComponentProps, type PropsWithChildren } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { tapFeedback } from '@/lib/haptics';
 import { linkDetails } from '@/lib/link-details';
-import { openLink } from '@/lib/open-link';
+import { openLink, shareLink } from '@/lib/open-link';
 import { useTheme } from '@/lib/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -67,7 +68,15 @@ function Row({
     <Pressable
       accessibilityRole="link"
       accessibilityLabel={label}
+      accessibilityActions={[{ name: 'share', label: 'Share link' }]}
+      onAccessibilityAction={({ nativeEvent }) => {
+        if (nativeEvent.actionName === 'share') shareLink(title, url);
+      }}
       onPress={() => openLink(url)}
+      onLongPress={() => {
+        tapFeedback();
+        shareLink(title, url);
+      }}
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: theme.pressed }]}>
       {children}
       <View style={styles.text}>

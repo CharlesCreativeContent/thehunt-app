@@ -1,13 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
 import { LinkRow, RowGroup } from '@/components/link-row';
 import { PushCard } from '@/components/push-card';
-import { Body, Card, Heading, Screen } from '@/components/ui';
+import { Body, Button, Card, Heading, Screen } from '@/components/ui';
 import { CHECKLIST } from '@/content/checklist';
+import { successFeedback, tapFeedback } from '@/lib/haptics';
 import { useTheme } from '@/lib/theme';
 
 const STORAGE_KEY = 'checklist-done';
@@ -30,11 +31,24 @@ export default function ChecklistScreen() {
   const toggle = (id: string) => {
     if (!done) return;
     const next = done.includes(id) ? done.filter((other) => other !== id) : [...done, id];
+    const section = CHECKLIST.find(({ items }) => items.some((item) => item.id === id));
+    if (next.includes(id) && section?.items.every((item) => next.includes(item.id))) successFeedback();
+    else tapFeedback();
+    save(next);
+  };
+
+  const save = (next: string[]) => {
     setDone(next);
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch((error) =>
       console.warn('Could not save checklist progress', error),
     );
   };
+
+  const startOver = () =>
+    Alert.alert('Start the checklist over?', 'This clears every step you have checked off.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Start over', style: 'destructive', onPress: () => save([]) },
+    ]);
 
   const count = ALL_IDS.filter((id) => done?.includes(id)).length;
 
@@ -115,6 +129,8 @@ export default function ChecklistScreen() {
           )}
         </Card>
       ))}
+
+      {count > 0 && <Button secondary label="Start over" onPress={startOver} />}
     </Screen>
   );
 }

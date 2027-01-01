@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import Constants from 'expo-constants';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
@@ -16,12 +17,13 @@ export default function ContactScreen() {
   const theme = useTheme();
   const { page, announcement, refresh } = useContact();
   const [refreshing, setRefreshing] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const socials = CONTACT_LINKS.filter(({ key }) => key !== 'sandwich' && page.links[key]);
 
   const onRefresh = async () => {
     setRefreshing(true);
-    await refresh();
+    setFailed(!(await refresh()));
     setRefreshing(false);
   };
 
@@ -30,6 +32,12 @@ export default function ContactScreen() {
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={theme.accent} />
       }>
+      {failed && (
+        <View accessibilityLiveRegion="polite">
+          <Body tone="danger">Couldn’t refresh. Check your connection, then pull down to try again.</Body>
+        </View>
+      )}
+
       {page.eventUrl ? (
         <View style={[styles.hero, { backgroundColor: theme.hero }]}>
           <View style={styles.eyebrow}>
@@ -88,14 +96,25 @@ export default function ContactScreen() {
 
       <PushCard when="on" />
 
-      <Link href="/admin" style={{ color: theme.muted, textAlign: 'center', padding: 14 }}>
-        Admin sign in
-      </Link>
+      <View style={styles.footer}>
+        <Link href="/privacy" style={[styles.footerLink, { color: theme.muted }]}>
+          Privacy
+        </Link>
+        <Link href="/admin" style={[styles.footerLink, { color: theme.muted }]}>
+          Admin sign in
+        </Link>
+      </View>
+      <Text style={[styles.version, { color: theme.muted }]}>
+        Version {Constants.expoConfig?.version}
+      </Text>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  footer: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
+  footerLink: { fontSize: 15, padding: 14 },
+  version: { fontSize: 13, textAlign: 'center' },
   hero: { borderRadius: 20, borderCurve: 'continuous', padding: 20, gap: 12 },
   eyebrow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   eyebrowText: { fontSize: 15, fontWeight: '700' },

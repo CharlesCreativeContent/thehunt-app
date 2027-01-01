@@ -28,6 +28,9 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: theme.card, borderTopColor: theme.border },
         headerStyle: { backgroundColor: theme.background },
         headerTitleAlign: 'left',
+        // These sit in fixed-height bars, where the largest text sizes would be cut off.
+        headerTitleAllowFontScaling: false,
+        tabBarAllowFontScaling: false,
         headerTitleStyle: { color: theme.text, fontSize: 28, fontWeight: '800' },
         // Without this the label is squeezed and letters like "g" are cut off.
         tabBarLabelStyle: { fontWeight: '600', lineHeight: 13, flexShrink: 0 },
