@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | The Hunt</title>
+<meta name="description" content="Get help with The Hunt app.">
+<meta property="og:title" content="Support | The Hunt">
+<meta property="og:description" content="Get help with The Hunt app.">
+<meta property="og:image" content="https://thehunt-app.netlify.app/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon.png" width="36" height="36" alt="">THE HUNT</a>
+<nav aria-label="Main"><a href="/support" aria-current=page>Support</a><a href="/privacy">Privacy</a></nav>
+</div></header>
+<main class="wrap narrow page"><h1>Support</h1>
+<p class="lead">Something not working, or have an idea? Send a message and we’ll reply by email.</p>
+<form name="support" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company">
+<input type="hidden" name="subject" value="The Hunt app support message (%{submissionId})">
+<p class="trap" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+<label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Your email <input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+<label>How can we help? <textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+<button>Send message</button>
+</form>
+<section><h2>I’m not getting alerts</h2><p>Open Contact in the app and check that event alerts are on. If they are, open your phone’s settings and allow notifications for THE HUNT.</p></section>
+<section><h2>My checklist is empty on a new phone</h2><p>Your progress is saved only on the phone you used, so it doesn’t move to a new one.</p></section>
+<section><h2>A link doesn’t work</h2><p>Send us the name of the link and the tab it’s on, and we’ll fix or replace it.</p></section>
+<section><h2>I’m in the app and want my photo or link removed</h2><p>Send a message with your name and we’ll take it out.</p></section>
+<section><h2>I need help with a tip</h2><p>Tips on iPhone are handled by Apple. You can ask for a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></section>
+<section><h2>Other ways to reach us</h2><p><a href="https://shawncharles.com/discord">Discord</a>, <a href="https://twitter.com/shawnbasquiat">Twitter</a> or <a href="https://instagram.com/shawnbasquiat">Instagram</a>.</p></section></main>
+<footer><div class="wrap"><span>© 2027 Shawn Charles</span><div><a href="/support">Support</a><a href="/privacy">Privacy</a></div></div></footer>
+</body>
+</html>

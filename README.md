@@ -11,7 +11,7 @@ An iOS and Android app (Expo / React Native) for job hunting and building your c
 | Contact | Live event link, latest announcement, socials and "Buy me a sandwich" |
 
 Contact also links to the privacy page (`src/app/privacy.tsx`). Keep it true if the app starts storing anything
-new. The stores also ask for a public web page with the same text.
+new, and keep `site/privacy.html` the same.
 
 **Admin** (link at the bottom of Contact): sign in to change the live event and links, and to send
 a notification to everyone with alerts on. "Clear latest announcement" hides that section on Contact
@@ -90,6 +90,14 @@ keeps the link. The tips stay hidden until the App Store offers them:
 
 The app ID `com.shawncharles.thehunt` can't be changed after the first store release, so change it in
 `app.json` first if you want a different one.
+
+## Website and store listing
+
+`site` holds the public pages the stores ask for: [home](https://thehunt-app.netlify.app),
+[privacy](https://thehunt-app.netlify.app/privacy) and [support](https://thehunt-app.netlify.app/support).
+To publish changes, run `npx netlify-cli deploy --prod --dir . --site thehunt-app` inside `site`.
+
+`store` holds the listing text and answers (`LISTING.md`), screenshots and graphics.
 
 ## Checks
 
