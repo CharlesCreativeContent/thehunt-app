@@ -12,7 +12,7 @@ import { useTheme } from '@/lib/theme';
 
 export default function ContactScreen() {
   const theme = useTheme();
-  const { page, announcements, refresh } = useContact();
+  const { page, announcement, refresh } = useContact();
   const [refreshing, setRefreshing] = useState(false);
 
   const onRefresh = async () => {
@@ -38,15 +38,14 @@ export default function ContactScreen() {
         )}
       </Card>
 
-      {announcements.length > 0 && (
+      <PushCard when="off" />
+
+      {announcement && (
         <Card>
-          <Heading>Latest announcements</Heading>
-          {announcements.map((item) => (
-            <Body key={item.id}>
-              <Body tone="text">{item.title}</Body>
-              {`\n${item.body}\n${new Date(item.created_at).toLocaleDateString()}`}
-            </Body>
-          ))}
+          <Heading>Latest announcement</Heading>
+          <Body tone="text">{announcement.title}</Body>
+          <Body>{announcement.body}</Body>
+          <Body>{new Date(announcement.created_at).toLocaleDateString()}</Body>
         </Card>
       )}
 
@@ -58,7 +57,7 @@ export default function ContactScreen() {
 
       <TipJar url={page.links.sandwich} />
 
-      <PushCard />
+      <PushCard when="on" />
 
       <Link href="/admin" style={{ color: theme.muted, textAlign: 'center', padding: 12 }}>
         Admin sign in

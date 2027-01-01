@@ -15,10 +15,10 @@ import { supabase } from '@/lib/supabase';
 
 export type Announcement = { id: number; title: string; body: string; created_at: string };
 
-type ContactState = { page: ContactPage; announcements: Announcement[] };
+type ContactState = { page: ContactPage; announcement: Announcement | null };
 
-const CACHE_KEY = 'contact-v1';
-const INITIAL: ContactState = { page: DEFAULT_CONTACT, announcements: [] };
+const CACHE_KEY = 'contact-v2';
+const INITIAL: ContactState = { page: DEFAULT_CONTACT, announcement: null };
 
 const ContactContext = createContext<ContactState & { refresh: () => Promise<boolean> }>({
   ...INITIAL,
@@ -29,16 +29,17 @@ export const useContact = () => useContext(ContactContext);
 
 async function fetchContact(): Promise<ContactState | null> {
   if (!supabase) return null;
-  const [page, announcements] = await Promise.all([
+  const [page, announcement] = await Promise.all([
     supabase.from('contact_page').select('event_title, event_url, links').maybeSingle(),
     supabase
       .from('notifications')
       .select('id, title, body, created_at')
       .order('id', { ascending: false })
-      .limit(3),
+      .limit(1)
+      .maybeSingle(),
   ]);
   if (page.error) throw page.error;
-  if (announcements.error) throw announcements.error;
+  if (announcement.error) throw announcement.error;
   return {
     page: page.data
       ? {
@@ -47,7 +48,7 @@ async function fetchContact(): Promise<ContactState | null> {
           links: { ...DEFAULT_CONTACT.links, ...page.data.links },
         }
       : DEFAULT_CONTACT,
-    announcements: announcements.data,
+    announcement: announcement.data,
   };
 }
 

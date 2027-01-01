@@ -6,7 +6,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PushCard } from '@/components/push-card';
 import { Body, Card, Heading, LinkRow, Screen } from '@/components/ui';
 import { CHECKLIST } from '@/content/checklist';
-import { PAGES } from '@/content/links';
 import { useTheme } from '@/lib/theme';
 
 const STORAGE_KEY = 'checklist-done';
@@ -40,7 +39,7 @@ export default function ChecklistScreen() {
   return (
     <Screen>
       <Card>
-        <Heading>Getting a job today</Heading>
+        <Heading>Getting a Job Today⁉️</Heading>
         <Body>
           {count === ALL_IDS.length
             ? 'Every step done. Go get that offer!'
@@ -60,7 +59,7 @@ export default function ChecklistScreen() {
         </View>
       </Card>
 
-      <PushCard />
+      <PushCard when="off" />
 
       {CHECKLIST.map((section) => (
         <Card key={section.title}>
@@ -100,8 +99,6 @@ export default function ChecklistScreen() {
           ))}
         </Card>
       ))}
-
-      <LinkRow icon="document-text-outline" label="Open the full checklist" url={PAGES.checklist} />
     </Screen>
   );
 }

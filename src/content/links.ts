@@ -3,12 +3,49 @@ import type { ComponentProps } from 'react';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
-export const PAGES = {
-  checklist: 'https://shawncharles.com/checklist',
-  resources: 'https://shawncharles.com/jobs',
-  communities: 'https://shawncharles.com/communities',
-  networking: 'https://linktr.ee/startnetworking',
-};
+export type LinkSection = { title: string; links: { label: string; url: string }[] };
+
+/** Dropdowns on the Learning tab. */
+export const LEARNING: LinkSection[] = [
+  {
+    title: 'Start Learning',
+    links: [{ label: 'Start Learning and Get Knowledge', url: 'https://linktr.ee/xlearningx' }],
+  },
+  {
+    title: 'Job Hunting Resources',
+    links: [{ label: 'Browse Resources', url: 'https://shawncharles.com/jobs' }],
+  },
+];
+
+/** Dropdowns on the Network tab. */
+export const NETWORKING: LinkSection[] = [
+  {
+    title: 'STEP #1 - Start Networking',
+    links: [{ label: 'Start Networking and Get Friends', url: 'https://linktr.ee/startnetworking' }],
+  },
+  {
+    title: 'Join Communities',
+    links: [{ label: 'Find a Community', url: 'https://shawncharles.com/communities' }],
+  },
+];
+
+/** Dropdowns on the Career Journey tab. Step 1 is on the Network tab. */
+export const CAREER_JOURNEY: LinkSection[] = [
+  {
+    title: 'STEP #2 - Start Interviewing',
+    links: [{ label: 'Start Interviewing and Get Calls', url: 'https://linktr.ee/gettinginterviews' }],
+  },
+  {
+    title: 'STEP #3 - Start Negotiating',
+    links: [
+      { label: 'Start Negotiating and Get the Job!', url: 'https://linktr.ee/passinginterviews' },
+    ],
+  },
+  {
+    title: 'STEP #4 - Start Investing',
+    links: [{ label: 'Start a Business', url: 'https://linktr.ee/startupschool' }],
+  },
+];
 
 export type LinkKey =
   | 'discord'
