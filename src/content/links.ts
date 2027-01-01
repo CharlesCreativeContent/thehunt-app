@@ -2,10 +2,17 @@ import type Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 
 import { CAREER_ROADMAPS } from './roadmaps';
+import {
+  COMMUNITIES,
+  INTERVIEWING,
+  INVESTING,
+  NEGOTIATING,
+  START_NETWORKING,
+} from './steps';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
-type PageLink = { label: string; url: string };
+export type PageLink = { label: string; url: string };
 
 export type LinkSection = {
   title: string;
@@ -55,32 +62,15 @@ export const LEARNING: LinkSection[] = [
 
 /** Dropdowns on the Network tab. */
 export const NETWORKING: LinkSection[] = [
-  {
-    title: 'STEP #1 - Start Networking',
-    links: [{ label: 'Start Networking and Get Friends', url: 'https://linktr.ee/startnetworking' }],
-  },
-  {
-    title: 'Join Communities',
-    links: [{ label: 'Find a Community', url: 'https://shawncharles.com/communities' }],
-  },
+  { title: 'STEP #1 - Start Networking', links: START_NETWORKING },
+  { title: 'Join Communities', links: COMMUNITIES },
 ];
 
 /** Dropdowns on the Career Journey tab. Step 1 is on the Network tab. */
 export const CAREER_JOURNEY: LinkSection[] = [
-  {
-    title: 'STEP #2 - Start Interviewing',
-    links: [{ label: 'Start Interviewing and Get Calls', url: 'https://linktr.ee/gettinginterviews' }],
-  },
-  {
-    title: 'STEP #3 - Start Negotiating',
-    links: [
-      { label: 'Start Negotiating and Get the Job!', url: 'https://linktr.ee/passinginterviews' },
-    ],
-  },
-  {
-    title: 'STEP #4 - Start Investing',
-    links: [{ label: 'Start a Business', url: 'https://linktr.ee/startupschool' }],
-  },
+  { title: 'STEP #2 - Start Interviewing', links: INTERVIEWING },
+  { title: 'STEP #3 - Start Negotiating', links: NEGOTIATING },
+  { title: 'STEP #4 - Start Investing', links: INVESTING },
 ];
 
 export type LinkKey =

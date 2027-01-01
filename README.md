@@ -11,7 +11,8 @@ An iOS and Android app (Expo / React Native) for job hunting and building your c
 | Contact | Live event link, latest announcement, socials and "Buy me a sandwich" |
 
 **Admin** (link at the bottom of Contact): sign in to change the live event and links, and to send
-a notification to everyone with alerts on. Tapping a notification always opens Contact.
+a notification to everyone with alerts on. "Clear latest announcement" hides that section on Contact
+until the next notification. Tapping a notification always opens Contact.
 
 ## Run it
 
@@ -45,6 +46,9 @@ admin need the setup below. Push also needs a real phone and a development build
 
 5. Copy `.env.example` to `.env.local` and fill in the project URL and public (publishable or anon)
    key. Never use the secret / `service_role` key in the app.
+
+After pulling an update that adds a file in `supabase/migrations`, run `npx supabase db push --remote`
+again.
 
 ## Set up push and store builds (Expo)
 

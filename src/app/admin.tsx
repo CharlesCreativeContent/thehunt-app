@@ -145,7 +145,7 @@ function AdminTools({
   initialPage: ContactPage;
   onSignOut: () => void;
 }) {
-  const { refresh } = useContact();
+  const { announcement, refresh } = useContact();
   const [saved, setSaved] = useState(initialPage);
   const [draft, setDraft] = useState(initialPage);
   const [saveMessage, setSaveMessage] = useState<Message>(null);
@@ -153,6 +153,8 @@ function AdminTools({
   const [body, setBody] = useState('');
   const [confirming, setConfirming] = useState(false);
   const [sendMessage, setSendMessage] = useState<Message>(null);
+  const [confirmingClear, setConfirmingClear] = useState(false);
+  const [clearMessage, setClearMessage] = useState<Message>(null);
   const [busy, setBusy] = useState(false);
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
@@ -193,6 +195,7 @@ function AdminTools({
     setConfirming(false);
     setBusy(true);
     setSendMessage(null);
+    setClearMessage(null);
     try {
       const { data, error } = await client.functions.invoke('send-notification', {
         body: { title: title.trim(), body: body.trim() },
@@ -212,6 +215,20 @@ function AdminTools({
     }
     setBusy(false);
     refresh();
+  };
+
+  const clearAnnouncement = async (id: number) => {
+    setConfirmingClear(false);
+    setBusy(true);
+    setClearMessage(null);
+    const { error } = await client.rpc('clear_announcements', { p_through: id });
+    if (!error) await refresh();
+    setBusy(false);
+    setClearMessage(
+      error
+        ? { text: error.message, error: true }
+        : { text: 'Cleared. The section stays hidden until you send another notification.' },
+    );
   };
 
   return (
@@ -280,6 +297,37 @@ function AdminTools({
             onPress={() => setConfirming(true)}
           />
         )}
+      </Card>
+
+      <Card>
+        <Heading>3. Latest announcement</Heading>
+        {announcement ? (
+          <>
+            <Body tone="text">{announcement.title}</Body>
+            <Body>{announcement.body}</Body>
+          </>
+        ) : (
+          !clearMessage && <Body>Nothing is showing on the contact page.</Body>
+        )}
+        <StatusMessage message={clearMessage} />
+        {announcement &&
+          (confirmingClear ? (
+            <>
+              <Body tone="text">Hide this from the contact page for everyone?</Body>
+              <Button
+                label="Yes, clear it"
+                disabled={busy}
+                onPress={() => clearAnnouncement(announcement.id)}
+              />
+              <Button secondary label="Keep it" onPress={() => setConfirmingClear(false)} />
+            </>
+          ) : (
+            <Button
+              label="Clear latest announcement"
+              disabled={busy}
+              onPress={() => setConfirmingClear(true)}
+            />
+          ))}
       </Card>
 
       <Button secondary label="Sign out" onPress={onSignOut} />
