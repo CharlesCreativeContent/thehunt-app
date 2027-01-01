@@ -41,7 +41,7 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     title: 'Story blurb',
     intro:
-      'This is your bio blurb, which will be published on the public roster and shared with potential employers.',
+      'This is your bio blurb, a short story about you to share with potential employers.',
     items: [
       { id: 'blurb-write', text: 'Write your bio blurb', note: '80-120 words' },
       { id: 'blurb-check', text: 'Check grammar and punctuation' },
@@ -102,7 +102,7 @@ export const CHECKLIST: ChecklistSection[] = [
       {
         id: 'linkedin-title',
         text: 'Title set to your current role',
-        note: 'Software Engineer at 100Devs',
+        note: 'Your job title and where you work or study',
       },
       { id: 'linkedin-location', text: 'Location is listed as City, Location' },
       {
@@ -129,7 +129,7 @@ export const CHECKLIST: ChecklistSection[] = [
         note: 'Add your tech skills and order them.',
       },
       { id: 'linkedin-languages', text: 'Languages' },
-      { id: 'linkedin-group', text: 'Join the #100Devs group' },
+      { id: 'linkedin-group', text: 'Join a group for your field' },
     ],
     links: [{ label: 'Example: Shawn Charles', url: 'https://linkedin.com/in/shawnxcharles' }],
   },
@@ -141,7 +141,7 @@ export const CHECKLIST: ChecklistSection[] = [
       {
         id: 'github-title',
         text: 'Title and short description',
-        note: 'Software Engineer at @100Devs + short description',
+        note: 'Your job title + short description',
       },
       { id: 'github-location', text: 'Location, City / Country' },
       { id: 'github-portfolio', text: 'Link to your portfolio' },
@@ -168,7 +168,7 @@ export const CHECKLIST: ChecklistSection[] = [
       {
         id: 'twitter-title',
         text: 'Title and short description',
-        note: 'Software Engineer at 100Devs + short description',
+        note: 'Your job title + short description',
       },
       { id: 'twitter-location', text: 'Your location' },
       { id: 'twitter-portfolio', text: 'Link to your portfolio' },
@@ -180,7 +180,7 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     title: 'Cover letter and cover email',
     intro:
-      'Some companies still request cover letters, and they are a great way to show how interested you are. Focus on your new software engineering skills. Start with an introduction of one short paragraph that covers:',
+      'Some companies still request cover letters, and they are a great way to show how interested you are. Focus on your new software engineering skills. Start with an introduction: one short opening paragraph that covers:',
     items: [
       { id: 'cover-found', text: 'How did you find the job?' },
       { id: 'cover-know', text: 'Do you know anyone at the company?' },

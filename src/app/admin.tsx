@@ -218,7 +218,10 @@ function AdminTools({
     <Screen>
       <Card>
         <Heading>1. Live event and links</Heading>
-        <Body>Leave a link empty to hide it from the contact page.</Body>
+        <Body>
+          Leave a link empty to hide it from the contact page. iPhones show App Store tips instead of
+          the sandwich link.
+        </Body>
         <Field
           label="Live event title"
           value={draft.eventTitle}
