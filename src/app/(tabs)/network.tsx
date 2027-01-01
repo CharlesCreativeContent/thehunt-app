@@ -1,11 +1,11 @@
-import { DropdownList } from '@/components/dropdown';
+import { SearchableList } from '@/components/searchable-list';
 import { Screen } from '@/components/ui';
 import { NETWORKING } from '@/content/links';
 
 export default function NetworkScreen() {
   return (
     <Screen>
-      <DropdownList sections={NETWORKING} />
+      <SearchableList sections={NETWORKING} placeholder="Search people and communities" />
     </Screen>
   );
 }

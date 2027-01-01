@@ -128,6 +128,10 @@ function SignIn({ client, onSignedIn }: { client: Client; onSignedIn: () => void
           secureTextEntry
           autoCapitalize="none"
           autoComplete="current-password"
+          returnKeyType="go"
+          onSubmitEditing={() => {
+            if (!busy && email && password) signIn();
+          }}
         />
         <StatusMessage message={message} />
         <Button label="Sign in" disabled={busy || !email || !password} onPress={signIn} />

@@ -7,6 +7,7 @@ import type { LinkSection } from './links';
 export const CAREER_ROADMAPS: LinkSection[] = [
   {
     title: 'Web Development',
+    icon: 'code-slash',
     links: [
       { label: '#100Devs - Learn With Leon', url: 'https://shawncharles.com/100devs' },
       { label: 'FreeCodeCamp', url: 'https://www.freecodecamp.org/' },
@@ -21,6 +22,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
     sections: [
       {
         title: 'More Software Engineer Resources',
+        icon: 'library',
         groups: [
           {
             heading: 'Learning How to Learn',
@@ -151,6 +153,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Design',
+    icon: 'color-palette',
     groups: [
       {
         heading: 'Network',
@@ -281,6 +284,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Developer Relations',
+    icon: 'chatbubbles',
     groups: [
       {
         heading: 'Network',
@@ -428,6 +432,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Cyber Security',
+    icon: 'shield-checkmark',
     groups: [
       {
         heading: 'Network',
@@ -480,6 +485,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Mobile Development',
+    icon: 'phone-portrait',
     groups: [
       {
         heading: 'Events',
@@ -515,6 +521,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Systems',
+    icon: 'server',
     groups: [
       {
         heading: 'Events',
@@ -550,6 +557,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Data',
+    icon: 'bar-chart',
     groups: [
       {
         heading: 'Network',
@@ -647,6 +655,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Social Media and Marketing',
+    icon: 'megaphone',
     groups: [
       {
         heading: 'Network',
@@ -715,6 +724,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Quality Assurance and SRE',
+    icon: 'bug',
     groups: [
       {
         heading: 'Network',
@@ -783,6 +793,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Sales and Customer Success',
+    icon: 'happy',
     groups: [
       {
         heading: 'Network',
@@ -891,6 +902,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Product and Project Manager',
+    icon: 'clipboard',
     groups: [
       {
         heading: 'Network',
@@ -975,6 +987,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Recruitment',
+    icon: 'person-add',
     groups: [
       {
         heading: 'Network',
@@ -1060,6 +1073,7 @@ export const CAREER_ROADMAPS: LinkSection[] = [
   },
   {
     title: 'Web3',
+    icon: 'cube',
     groups: [
       {
         heading: 'Network',
